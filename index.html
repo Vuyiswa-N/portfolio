@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(135deg, #1A1A2E 0%, #3D2C8D 50%, #916BBF 100%);
+      color: #E4E4E4;
+      min-height: 100vh;
+      padding-top: 70px; /* space for fixed navbar */
+    }
+    h2, h4, h5 {
+      color: #E4E4E4;
+    }
+    .navbar {
+      background: linear-gradient(90deg, #1A1A2E 0%, #3D2C8D 100%) !important;
+      border-bottom: 2px solid #7F5AF0;
+    }
+    .nav-link {
+      color: #E4E4E4 !important;
+    }
+    .nav-link:hover {
+      color: #7F5AF0 !important;
+    }
+    #profile-img {
+      border: 4px solid #7F5AF0;
+      box-shadow: 0 0 20px rgba(127, 90, 240, 0.5);
+    }
+    .card {
+      background: rgba(30, 30, 50, 0.8) !important;
+      border: 2px solid #7F5AF0 !important;
+      color: #E4E4E4;
+    }
+    .card-title {
+      color: #7F5AF0;
+    }
+    .hover-shadow:hover {
+      box-shadow: 0 8px 16px rgba(127, 90, 240, 0.4) !important;
+      border-color: #916BBF !important;
+    }
+    /* Make main sections fill the viewport (minus navbar) */
+    #about, section {
+      min-height: calc(100vh - 70px);
+      display: flex;
+      align-items: center;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    /* Ensure anchor targets don't hide under fixed navbar */
+    #about, #projects, #contact, #certifications, #education, #skills {
+      scroll-margin-top: 80px;
+    }
+    /* Background of the whole site section */
+#projects {
+  color: #fff;
+}
+.featured-title {
+  color: #c7a4ff;
+  font-size: 3rem;
+  font-weight: 700;
+}
+/* Card styling */
+.project-card {
+  background: #1d1e33;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Tech tags */
+.tech-tag {
+  background: #2e2d55;
+  color: #cfc9ff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  margin-right: 6px;
+}
+
+/* Project links */
+.project-link {
+  color: #b69cff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #c7a4ff;
+}
+
+/* CV BOX */
+.cv-box {
+    background: linear-gradient(90deg, #2b1b63, #1a1444);
+    border: 1px solid #4b30a6;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(115, 0, 255, 0.1);
+}
+
+.download-btn {
+    background: linear-gradient(90deg, #7b4dff, #9b6bff);
+    color: white;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.download-btn:hover {
+    opacity: 0.9;
+}
+
+/* TIMELINE */
+.timeline {
+    margin-left: 20px;
+    border-left: 2px solid rgba(147, 91, 255, 0.4);
+    padding-left: 40px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-dot {
+    width: 15px;
+    height: 15px;
+    background: #8c4dff;
+    border-radius: 50%;
+    position: absolute;
+    left: -48px;
+    top: 10px;
+    box-shadow: 0 0 10px rgba(144, 91, 255, 0.7);
+}
+
+/* EDUCATION CARD */
+.edu-card {
+    background: #0f0a2f;
+    border: 1px solid rgba(147, 91, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(105, 60, 255, 0.15);
+    color: #dcdcff;
+}
+
+/* ICON BOX */
+.icon-box {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(145deg, #764bff, #6934d6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: white;
+}
+
+/* GPA TAG */
+.gpa-tag {
+    display: inline-block;
+    background: rgba(90, 50, 200, 0.4);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(90deg, #1A1A2E 0%, #3D2C8D 100%);
+    border-top: 2px solid #7F5AF0;
+    color: #E4E4E4;
+    padding: 40px 0 20px;
+    margin-top: 60px;
+}
+
+footer a {
+    color: #7F5AF0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #c7a4ff;
+    text-decoration: underline;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-section h5 {
+    color: #c7a4ff;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section li {
+    margin-bottom: 8px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(147, 91, 255, 0.2);
+    padding-top: 20px;
+    text-align: center;
+    color: #a9a9d4;
+    font-size: 0.9rem;
+}
+
+  </style>
+</head>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm">
+  <div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" aria-current="page" href="#about">About</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#certifications">Certifications</a>
+        <a class="nav-link" href="#education">Education</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+    </div>
+    <a href="Logo.png" id="profile-link" target="_blank" rel="noopener noreferrer" class="ms-auto">
+      <img id="Logo-img" src="Logo.png" alt="Vuyiswa Ntenjwa" class="rounded-circle img-fluid" style="width:75px;height:75px;object-fit:cover;">
+    </a>
+  </div>
+</nav>
+
+<div id="about" class="container my-5">
+  <div class="row align-items-center">
+    <div class="col-md-4 d-flex justify-content-center order-md-1">
+      <a href="Headshot.jpg" id="profile-link" target="_blank" rel="noopener noreferrer">
+        <img id="profile-img" src="Headshot.jpg" alt="Vuyiswa Ntenjwa" class="rounded-circle img-fluid" style="width:220px;height:220px;object-fit:cover;">
+      </a>
+    </div>
+    <div class="col-md-8 text-start order-md-2">
+      <h2>Hi there, I am Vuyiswa Ntenjwa</h2>
+      <h4>Computer Science Student</h4>
+      <p class="lead">I am a passionate web developer and aspiring AI Engineer, dedicated to building modern, responsive and user-friendly digital experiences. I enjoy turning ideas into clean interfaces using HTML, CSS, JavaScript and with a willingness to learn beyond. As I grow in the field, I am expanding my skills in AI and machine learning, aiming to create intelligent, meaningful solutions through technology.</p>
+    </div>
+  </div>
+
+  
+
+</div> 
+
+<!-- Featured Projects (FIXED) -->
+<section id="projects" class="my-5 py-5">
+  <div class="container">
+
+    <!-- Projects Grid -->
+    <div class="row gy-4 justify-content-center">
+
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold featured-title">Featured Projects</h1>
+  </div>
+
+  <!-- Projects Grid -->
+  <div class="row gy-4 justify-content-center">
+
+    <!-- Project Card 1 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project1.jpg" class="card-img-top" alt="Project Image">
+
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">E-Commerce Platform</h4>
+          <p>A modern e-commerce solution with real-time inventory management and a seamless checkout experience.</p>
+
+          <div class="mb-3">
+            <span class="badge tech-tag">React</span>
+            <span class="badge tech-tag">Node.js</span>
+            <span class="badge tech-tag">MongoDB</span>
+          </div>
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> Live Demo</a>
+            <a href="#" class="project-link"> Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project2.jpg" class="card-img-top" alt="Project Image">
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">Design System</h4>
+          <p>Comprehensive component library and design system for scalable UI development.</p>
+
+          <div class="mb-3">
+            <span class="badge tech-tag">TypeScript</span>
+            <span class="badge tech-tag">Tailwind</span>
+            <span class="badge tech-tag">Storybook</span>
+          </div>
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> Live Demo</a>
+            <a href="#" class="project-link"> Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project3.jpg" class="card-img-top" alt="Project Image">
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">Portfolio Dashboard</h4>
+          <p>Dashboard tracking project metrics and performance with real-time visualization.</p>
+
+          <div class="mb-3">
+            <span class="badge tech-tag">Next.js</span>
+            <span class="badge tech-tag">Chart.js</span>
+            <span class="badge tech-tag">API</span>
+          </div>
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> Live Demo</a>
+            <a href="#" class="project-link"> Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- View More Button -->
+  <div class="text-center mt-5">
+    <button class="btn btn-outline-light btn-lg" id="viewMoreBtn" onclick="toggleMoreProjects()">View More Projects</button>
+  </div>
+
+  <!-- Additional Projects (Hidden by default) -->
+  <div id="moreProjects" style="display: none;" class="mt-5">
+    <div class="row gy-4 justify-content-center">
+      <!-- Project 4 -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+          <img src="project4.jpg" class="card-img-top" alt="Project Image">
+          <div class="card-body text-light">
+            <h4 class="fw-semibold mb-2">AI Chatbot</h4>
+            <p>Intelligent chatbot powered by machine learning for customer support automation.</p>
+
+            <div class="mb-3">
+              <span class="badge tech-tag">Python</span>
+              <span class="badge tech-tag">TensorFlow</span>
+              <span class="badge tech-tag">Flask</span>
+            </div>
+
+            <div class="d-flex gap-4">
+              <a href="#" class="project-link"> Live Demo</a>
+              <a href="#" class="project-link"> Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+          <img src="project5.jpg" class="card-img-top" alt="Project Image">
+          <div class="card-body text-light">
+            <h4 class="fw-semibold mb-2">Mobile Weather App</h4>
+            <p>Cross-platform weather application with real-time data and location services.</p>
+
+            <div class="mb-3">
+              <span class="badge tech-tag">React Native</span>
+              <span class="badge tech-tag">APIs</span>
+              <span class="badge tech-tag">Firebase</span>
+            </div>
+
+            <div class="d-flex gap-4">
+              <a href="#" class="project-link"> Live Demo</a>
+              <a href="#" class="project-link"> Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+          <img src="project6.jpg" class="card-img-top" alt="Project Image">
+          <div class="card-body text-light">
+            <h4 class="fw-semibold mb-2">Data Analytics Tool</h4>
+            <p>Comprehensive analytics platform for business intelligence and reporting.</p>
+
+            <div class="mb-3">
+              <span class="badge tech-tag">Vue.js</span>
+              <span class="badge tech-tag">D3.js</span>
+              <span class="badge tech-tag">PostgreSQL</span>
+            </div>
+
+            <div class="d-flex gap-4">
+              <a href="#" class="project-link"> Live Demo</a>
+              <a href="#" class="project-link"> Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hide Button (Outside moreProjects) -->
+  <div class="text-center mt-5" id="showLessBtn" style="display: none;">
+    <button class="btn btn-outline-light btn-lg" onclick="toggleMoreProjects()">Show Less</button>
+  </div>
+</section>
+
+<!-- Certifications Section -->
+<section id="certifications" class="my-5 py-5">
+  <div class="container">
+
+    <!-- Projects Grid -->
+    <div class="row gy-4 justify-content-center">
+
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold featured-title">Certifications</h1>
+  </div>
+
+  <!-- Projects Grid -->
+  <div class="row gy-4 justify-content-center">
+
+    <!-- Project Card 1 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project1.jpg" class="card-img-top" alt="Project Image">
+
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">AWS Certified Solutions Architect</h4>
+          <p>Amazon Web Services</p>
+
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> View Certificate</a>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project1.jpg" class="card-img-top" alt="Project Image">
+
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">AWS Certified Solutions Architect</h4>
+          <p>Amazon Web Services</p>
+
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> View Certificate</a>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project1.jpg" class="card-img-top" alt="Project Image">
+
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">AWS Certified Solutions Architect</h4>
+          <p>Amazon Web Services</p>
+
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> View Certificate</a>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <!-- View More Button -->
+  <div class="text-center mt-5">
+    <button class="btn btn-outline-light btn-lg" id="viewMoreCertBtn" onclick="toggleMoreCertifications()">View More Certifications</button>
+  </div>
+
+  <!-- Additional Certifications (Hidden by default) -->
+  <div id="moreCertifications" style="display: none;" class="mt-5">
+    <div class="row gy-4 justify-content-center">
+      <!-- Cert 4 -->
+     <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project1.jpg" class="card-img-top" alt="Project Image">
+
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">AWS Certified Solutions Architect</h4>
+          <p>Amazon Web Services</p>
+
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> View Certificate</a>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+
+      <!-- Cert 5 -->
+      <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project1.jpg" class="card-img-top" alt="Project Image">
+
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">AWS Certified Solutions Architect</h4>
+          <p>Amazon Web Services</p>
+
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> View Certificate</a>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+      <!-- Cert 6 -->
+     <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-lg rounded-4 overflow-hidden project-card">
+        <img src="project1.jpg" class="card-img-top" alt="Project Image">
+
+        <div class="card-body text-light">
+          <h4 class="fw-semibold mb-2">AWS Certified Solutions Architect</h4>
+          <p>Amazon Web Services</p>
+
+
+          <div class="d-flex gap-4">
+            <a href="#" class="project-link"> View Certificate</a>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- Hide Button (Outside moreCertifications) -->
+  <div class="text-center mt-5" id="showLessCertBtn" style="display: none;">
+    <button class="btn btn-outline-light btn-lg" onclick="toggleMoreCertifications()">Show Less</button>
+  </div>
+</section>
+
+<section id="education" class="py-5">
+    <div class="container">
+
+        <!-- Heading -->
+        <h1 class="section-title text-center mb-5">Education & Qualifications</h1>
+
+        <!-- Download CV Box -->
+        <div class="cv-box p-4 mb-5 d-flex align-items-center justify-content-between">
+            <div>
+                <h3 class="fw-bold">Download My Complete CV</h3>
+                <p class="m-0">Get a detailed overview of my education, experience, skills, and achievements.</p>
+            </div>
+            <a href="CV4.pdf" class="btn download-btn px-4 py-2">
+                <i class="bi bi-download me-2"></i> Download CV
+            </a>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+
+            <!-- ITEM 1 -->
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+
+                <div class="edu-card p-4">
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3">
+                                <i class="bi bi-mortarboard"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">Bachelor of Computer Science</h4>
+                                <p class="text small m-0">Eduvos</p>
+                            </div>
+                        </div>
+                        <p class="text-light small mt-2">
+                            <i class="bi bi-calendar3 me-1"></i> 2023 - 2025
+                        </p>
+                    </div>
+
+                    <p class="mb-3">
+                         Focus areas included Algorithms, Databases, and Software Architecture..
+                    </p>
+
+                    <span class="gpa-tag">Average: 84%</span>
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="timeline-item">
+                <span class="timeline-dot"></span>
+
+                <div class="edu-card p-4">
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-box me-3">
+                                <i class="bi bi-book-half"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">Matric (NSC)</h4>
+                                <p class="text small m-0">Hoerskool Voortrekker</p>
+                            </div>
+                        </div>
+                        <p class="text-light small mt-2">
+                            <i class="bi bi-calendar3 me-1"></i> 2017 - 2021
+                        </p>
+                    </div>
+
+                    <p class="mb-3">
+                        Focused on Mathematics, Science and Microsoft Package.
+
+                    </p>
+
+                    <span class="gpa-tag">GPA: 66% </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="py-5">
+    <div class="container">
+        <!-- Heading -->
+        <h1 class="section-title text-center mb-5">Skills & Technologies</h1>
+
+        <!-- Skills Grid -->
+        <div class="row gy-4">
+            <!-- Frontend Skills -->
+            <div class="col-md-4">
+                <div class="edu-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box me-3">
+                            <i class="bi bi-code-slash"></i>
+                        </div>
+                        <h4 class="fw-bold mb-0">Frontend</h4>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="badge tech-tag">React</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">HTML5</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">CSS3</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">JavaScript</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Bootstrap</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Tailwind CSS</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Vue.js</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Backend Skills -->
+            <div class="col-md-4">
+                <div class="edu-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box me-3">
+                            <i class="bi bi-server"></i>
+                        </div>
+                        <h4 class="fw-bold mb-0">Backend</h4>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="badge tech-tag">Node.js</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Python</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Express.js</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">MongoDB</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">PostgreSQL</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Firebase</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">REST APIs</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Design & Tools -->
+            <div class="col-md-4">
+                <div class="edu-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="icon-box me-3">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h4 class="fw-bold mb-0">Design & Tools</h4>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="badge tech-tag">Figma</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">UI/UX Design</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Git</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">VS Code</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Adobe XD</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Responsive Design</span></li>
+                        <li class="mb-2"><span class="badge tech-tag">Wireframing</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- Contact section -->
+  <section id="contact" class="py-5">
+    <div class="container">
+        <!-- Heading -->
+        <h1 class="section-title text-center mb-5">Get In Touch</h1>
+
+        <!-- Contact Card -->
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="edu-card p-5 text-center">
+                    <div class="icon-box mx-auto mb-4" style="width: 70px; height: 70px; font-size: 32px;">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+
+                    <h3 class="fw-bold mb-3">Let's Connect</h3>
+                    <p class="mb-4">I'd love to hear from you! Whether you have a question or just want to say hi, feel free to reach out.</p>
+
+                    <div class="d-flex flex-column gap-3">
+                        <div>
+                            <p class="mb-2"><strong>Email</strong></p>
+                            <a href="mailto:you@example.com" class="project-link">vuyiswantenjwa@gmail.com</a>
+                        </div>
+                        <div>
+                            <p class="mb-2"><strong>Phone</strong></p>
+                            <a href="tel:+1234567890" class="project-link">073 270 5415</a>
+                        </div>
+                        <div>
+                            <p class="mb-2"><strong>Location</strong></p>
+                            <p class="text-light">Boksburg, Gauteng</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" style="border-color: rgba(147, 91, 255, 0.3);">
+
+                    <div>
+                        <p class="mb-3"><strong>Connect on Social</strong></p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="project-link" title="LinkedIn"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                            <a href="#" class="project-link" title="GitHub"><i class="bi bi-github"></i> GitHub</a>
+                            <a href="#" class="project-link" title="Facebook"><i class="bi bi-twitter"></i> Facebook</a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h5>Quick Links</h5>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#education">Education</a></li>
+                </ul>
+            </div>
+
+            <!-- Resources -->
+            <div class="footer-section">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="CV4.pdf" download>Download CV</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Social -->
+            <div class="footer-section">
+                <h5>Connect</h5>
+                <ul>
+                    <li><a href="#"><i class="bi bi-linkedin me-2"></i>LinkedIn</a></li>
+                    <li><a href="#"><i class="bi bi-github me-2"></i>GitHub</a></li>
+                    <li><a href="#"><i class="bi bi-twitter me-2"></i>Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 Vuyiswa Ntenjwa. All rights reserved. | Designed & Built with passion</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS (Bundle includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function toggleMoreProjects() {
+    const moreProjects = document.getElementById('moreProjects');
+    const viewMoreBtn = document.getElementById('viewMoreBtn');
+    const showLessBtn = document.getElementById('showLessBtn');
+    
+    if (moreProjects.style.display === 'none') {
+      moreProjects.style.display = 'block';
+      viewMoreBtn.style.display = 'none';
+      showLessBtn.style.display = 'block';
+    } else {
+      moreProjects.style.display = 'none';
+      viewMoreBtn.style.display = 'block';
+      showLessBtn.style.display = 'none';
+    }
+  }
+
+  function toggleMoreCertifications() {
+    const moreCertifications = document.getElementById('moreCertifications');
+    const viewMoreCertBtn = document.getElementById('viewMoreCertBtn');
+    const showLessCertBtn = document.getElementById('showLessCertBtn');
+    
+    if (moreCertifications.style.display === 'none') {
+      moreCertifications.style.display = 'block';
+      viewMoreCertBtn.style.display = 'none';
+      showLessCertBtn.style.display = 'block';
+    } else {
+      moreCertifications.style.display = 'none';
+      viewMoreCertBtn.style.display = 'block';
+      showLessCertBtn.style.display = 'none';
+    }
+  }
+</script>
+</body>
+</html>
